@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started — ScMon</title>
+<meta name="description" content="Install ScMon and switch on Star Citizen telemetry (5.0 and later).">
+<meta property="og:title" content="Getting started — ScMon">
+<meta property="og:description" content="Install ScMon and switch on Star Citizen telemetry (5.0 and later).">
+<meta property="og:image" content="https://h0userus.github.io/scmon-site/img/copilot-mfd.png">
+<link rel="icon" href="img/emblem.png">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="styles.css?v=5fe8db6">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="index.html"><img src="img/emblem.png" alt="">SCMON</a>
+  <nav aria-label="Main"><a href="index.html">Home</a><a href="start.html" aria-current="page">Getting started</a><a href="api.html">API</a><a href="integrations.html">Integrations</a><a href="copilot.html">ScCoPilot</a></nav>
+  <div class="actions">
+    <a class="btn btn-sm btn-heart" href="https://www.paypal.com/paypalme/h0userus" rel="noopener"><i class="ph ph-heart" aria-hidden="true"></i> Donate</a>
+    <a class="btn btn-sm btn-primary" href="https://github.com/h0useRus/ScMon/releases/latest"><i class="ph ph-download-simple" aria-hidden="true"></i> Download</a>
+  </div>
+</header>
+<main id="main" class="page">
+<h1>Getting started</h1>
+<p class="lead">Install ScMon, switch telemetry on in the game, spawn. Three minutes.</p>
+<div class="toc"><a href="#install">Install</a><a href="#v5">Switch it on</a><a href="#check">Check it</a><a href="#settings">Settings</a><a href="#trouble">Troubleshooting</a></div>
+
+<h2 id="install">1. Install</h2>
+<p>Download <code>ScMon-&lt;version&gt;-setup.exe</code> from the <a href="https://github.com/h0useRus/ScMon/releases/latest">latest release</a> and run it. It installs <b>ScMon</b> (the tray app) and <b>ScCoPilot</b> (the dashboard) and can start ScMon with Windows. Prefer no installer? The portable zip keeps its settings next to the exe. On Linux (the game in Wine, Proton or Lutris), take <code>ScMon-&lt;version&gt;-x86_64.AppImage</code>, make it executable and start it: it holds both apps.</p>
+<p>ScMon starts in the tray. Click the icon for the settings window; right-click for the menu (dashboard, API explorer, ScCoPilot, pause forwarding, quit).</p>
+
+<h2 id="v5">2. Switch telemetry on</h2>
+<p>Star Citizen 5.0 and later turn telemetry on in the game and protect it with a passphrase.</p>
+<ol>
+  <li>In the game, open <b>Options &gt; Comms, FOIP, VR &amp; Head Tracking</b> and scroll to the end.</li>
+  <li>Set <b>Game Telemetry</b> to <b>Yes</b>. For commands (lights, gear, power…) also set <b>Game Telemetry Actions</b> to <b>Yes</b>.</li>
+  <li>Click <b>Game Telemetry Passphrase</b> to copy it, and paste it in ScMon on the <b>Game</b> page, then <b>Save</b>.</li>
+  <li>Spawn your character.</li>
+</ol>
+<p>The same switches work from <code>user.cfg</code> in the channel folder (for example <code>StarCitizen\LIVE\user.cfg</code>, not the <code>USER</code> subfolder). ScMon's <b>Status</b> page adds the first two lines for you when it sees the client running. With a passphrase in <code>user.cfg</code> and the field in ScMon left empty, ScMon uses that one.</p>
+<pre><code>server.game.telemetry.enabled=1
+server.game.telemetry.trigger.actions.enabled=1
+server.game.telemetry.passphrase=your-own-words</code></pre>
+<p>The passphrase is up to 128 printable ASCII characters. If you leave it empty, the game makes one and saves it in your profile; <b>Regenerate</b> in the options makes a new one, and ScMon needs it again.</p>
+<div class="note">The service checks the passphrase but does not encrypt the connection. Keep <b>Local Services Access</b> on <b>Local Only</b>: with <b>External</b>, anyone on your network path can read the passphrase and your telemetry, and send game actions. To reach ScMon from a tablet, use ScMon's own <b>Local API</b> LAN access with its token instead.</div>
+
+<h2 id="check">3. Check it</h2>
+<div class="states">
+  <div><img src="img/tray/gray-48.png" alt=""><p><b>Gray</b><span>Game not running</span></p></div>
+  <div><img src="img/tray/blue-48.png" alt=""><p><b>Blue</b><span>Running, waiting for telemetry</span></p></div>
+  <div><img src="img/tray/green-48.png" alt=""><p><b>Green</b><span>Connected</span></p></div>
+  <div><img src="img/tray/red-48.png" alt=""><p><b>Red</b><span>Error: hover the icon</span></p></div>
+</div>
+<p>The game starts the service only after your character spawns: blue in the menu, green in the verse. Then open <a href="http://127.0.0.1:8740/">http://127.0.0.1:8740/</a> (live dashboard) or <a href="http://127.0.0.1:8740/docs">/docs</a> (try every endpoint).</p>
+
+<h2 id="settings">Settings</h2>
+<img src="img/scmon-settings.png" alt="ScMon settings window" width="720" loading="lazy">
+<table>
+  <tr><th>Page</th><th>What</th></tr>
+  <tr><td>Status</td><td>Link state, client channel, version, build, telemetry port, capabilities, frame rate; fixes for missing telemetry; open the dashboard, the API explorer or ScCoPilot; ScMon's memory and CPU use.</td></tr>
+  <tr><td>Game</td><td>Which client to follow (Auto / LIVE / PTU / EPTU / Tech-Preview), the telemetry passphrase (5.0+), read the port from Game.log, ports to try (2942, 29420).</td></tr>
+  <tr><td>Local API</td><td>Port (8740), access from the local network with a token, stream rate limit.</td></tr>
+  <tr><td>Forwarding</td><td>Send telemetry to your site: HTTP POST or WebSocket, interval, token, headers, resources.</td></tr>
+  <tr><td>OSC bridge</td><td>Values out (target, rate, resource fields with ranges), commands in (listening port).</td></tr>
+  <tr><td>General</td><td>Start when you sign in, language, log level, the log file, updates (final releases only, or alpha builds too), support the project, the source code and a link to report a bug.</td></tr>
+</table>
+<p>Settings live in <code>%APPDATA%\ScMon\settings.toml</code> (Linux: <code>~/.config/ScMon/settings.toml</code>; portable copy: next to <code>ScMon.exe</code>), the log in <code>ScMon.log</code> beside it.</p>
+
+<h2 id="trouble">Troubleshooting</h2>
+<table>
+  <tr><th>You see</th><th>Try</th></tr>
+  <tr><td>Red: the game refused the telemetry passphrase</td><td>Copy it again from <b>Options &gt; Comms, FOIP, VR &amp; Head Tracking &gt; Game Telemetry Passphrase</b> into ScMon's <b>Game</b> page. After <b>Regenerate</b> in the game, the old one no longer works.</td></tr>
+  <tr><td>Blue forever</td><td>Check that <b>Game Telemetry</b> is <b>Yes</b> in the options. Look in <code>Game.log</code> for <code>server.game.telemetry.enabled=true</code> and <code>Local services server is running on 127.0.0.1:…</code>. No second line: the build did not start the service.</td></tr>
+  <tr><td>Red: API port unavailable</td><td>Another program uses 8740: change the port on <b>Local API</b>.</td></tr>
+  <tr><td>Commands answer 501</td><td>Turn on <b>Game Telemetry Actions</b>, or add the <code>trigger.actions</code> line to <code>user.cfg</code>.</td></tr>
+  <tr><td>A command answers <code>filtered</code> or <code>rate_limited</code></td><td>The game blocks actions in menus, cutscenes or while you are incapacitated, and refuses the same action again within 200 ms.</td></tr>
+</table>
+
+</main>
+<footer>
+  <div>
+    <b style="color:var(--text);letter-spacing:.3em">SCMON</b>
+    <p>Star Citizen telemetry as a local API, and ScCoPilot, a dashboard that shows it. Free and open source (MIT).</p>
+    <a href="https://robertsspaceindustries.com" class="community"><img src="img/made-by-the-community.png" alt="Made by the Community" width="72" height="72"></a>
+    <p>A fan project, not affiliated with Cloud Imperium Games or Roberts Space Industries. Star Citizen&reg; is a registered trademark of Cloud Imperium Rights LLC.</p>
+  </div>
+  <div><h3>Docs</h3><ul>
+    <li><a href="start.html">Getting started</a></li><li><a href="api.html">API reference</a></li>
+    <li><a href="integrations.html">Integrations</a></li><li><a href="copilot.html">ScCoPilot</a></li></ul></div>
+  <div><h3>Project</h3><ul>
+    <li><a href="https://github.com/h0useRus/ScMon/releases/latest">Download</a></li><li><a href="https://github.com/h0useRus/ScMon">Source code</a></li>
+    <li><a href="https://github.com/h0useRus/ScMon/issues">Issues</a></li>
+    <li><a href="https://www.paypal.com/paypalme/h0userus" rel="noopener">Donate with PayPal</a></li></ul></div>
+  <div><h3>Legal</h3><ul>
+    <li><a href="privacy.html">Privacy</a></li><li><a href="https://github.com/h0useRus/ScMon/blob/main/LICENSE">MIT license</a></li></ul></div>
+</footer>
+</body>
+</html>

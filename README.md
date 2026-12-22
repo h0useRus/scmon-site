@@ -1,2 +1,0 @@
-# scmon-site
-ScMon website
